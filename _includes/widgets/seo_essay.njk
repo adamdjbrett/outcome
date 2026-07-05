@@ -17,6 +17,20 @@
 <meta content="{{metadata.metasocial.twitter}}" name="twitter:site">
 <meta property="og:type" content="website">
 <link rel="canonical" href="{{canonical or doi or metadata.url ~ page.url}}">
+{% set fairCanonical = canonical or canoncial or doi or metadata.url ~ page.url %}
+{% set fairFolders = ['/canopy/', '/compass/', '/crosscurrents/', '/ecozoic/', '/featured/', '/ijr/', '/jcreor/', '/jcrt/', '/podcast/'] %}
+{% set academicFolders = ['/compass/', '/crosscurrents/', '/ecozoic/', '/ijr/', '/jcrt/', '/jcreor/'] %}
+{% set isFairEntry = false %}
+{% for f in fairFolders %}{% if page.url.startsWith(f) and page.url != f %}{% set isFairEntry = true %}{% endif %}{% endfor %}
+{% set fairType = "BlogPosting" %}
+{% for f in academicFolders %}{% if page.url.startsWith(f) and page.url != f %}{% set fairType = "ScholarlyArticle" %}{% endif %}{% endfor %}
+{% if page.url.startsWith('/podcast/') and page.url != '/podcast/' %}{% set fairType = "PodcastEpisode" %}{% endif %}
+{% if isFairEntry %}
+<link rel="cite-as" href="{{ fairCanonical }}">
+<link rel="type" href="https://schema.org/{{ fairType }}">
+<link rel="license" href="{{ metadata.footer.licency.text2_link }}">
+<link rel="describedby" type="application/ld+json" profile="https://schema.org/" href="{{ page.url }}metadata.json">
+{% endif %}
 <link rel="alternate" href="feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
 <meta name="language" content="{{metadata.language}}">
 <meta name="locale" content="{{metadata.locale}}">

@@ -1,0 +1,18 @@
+---
+permalink: /_headers
+layout: null
+eleventyExcludeFromCollections: true
+---
+{% set academicFolders = ['/compass/', '/crosscurrents/', '/ecozoic/', '/ijr/', '/jcrt/', '/jcreor/'] %}
+{% for entryPost in collections.fairEntries %}{% if entryPost.url %}
+{% set entryType = "BlogPosting" %}
+{% for f in academicFolders %}{% if entryPost.url.startsWith(f) and entryPost.url != f %}{% set entryType = "ScholarlyArticle" %}{% endif %}{% endfor %}
+{% if entryPost.url.startsWith('/podcast/') and entryPost.url != '/podcast/' %}{% set entryType = "PodcastEpisode" %}{% endif %}
+{% set citeAs = entryPost.data.canonical or entryPost.data.canoncial or entryPost.data.doi or (metadata.url ~ entryPost.url) %}
+{{ entryPost.url }}
+  Link: <{{ citeAs }}>; rel="cite-as", <https://schema.org/{{ entryType }}>; rel="type", <{{ metadata.footer.licency.text2_link }}>; rel="license", <{{ metadata.url }}{{ entryPost.url }}metadata.json>; rel="describedby"; type="application/ld+json"; profile="https://schema.org/"
+
+{{ entryPost.url }}metadata.json
+  Content-Type: application/ld+json
+
+{% endif %}{% endfor %}

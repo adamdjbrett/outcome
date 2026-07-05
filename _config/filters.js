@@ -35,6 +35,27 @@ export default function(eleventyConfig) {
 		return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat('yyyy-LL-dd');
 	});
 
+	eleventyConfig.addFilter("date", (dateObj, format = "yyyy-LL-dd") => {
+		const normalizedFormat = format === "Y-m-d" ? "yyyy-LL-dd" : format;
+		const date = dateObj instanceof Date ? dateObj : new Date(dateObj);
+		if (Number.isNaN(date.valueOf())) {
+			return "";
+		}
+		return DateTime.fromJSDate(date, { zone: "utc" }).toFormat(normalizedFormat);
+	});
+
+	eleventyConfig.addFilter("absoluteUrl", (urlPath, baseUrl) => {
+		if (!urlPath) {
+			return "";
+		}
+		if (/^https?:\/\//i.test(urlPath)) {
+			return urlPath;
+		}
+		const base = String(baseUrl || "").replace(/\/$/, "");
+		const normalizedPath = String(urlPath).startsWith("/") ? urlPath : `/${urlPath}`;
+		return `${base}${normalizedPath}`;
+	});
+
 // author inject here..
 
 	eleventyConfig.addFilter("getAuthor", (authors,label) => {
@@ -76,6 +97,13 @@ export default function(eleventyConfig) {
 	// Return the keys used in an object
 	eleventyConfig.addFilter("getKeys", target => {
 		return Object.keys(target);
+	});
+
+	eleventyConfig.addFilter("jsonify", function jsonify(value) {
+		if (value === undefined) {
+			return "null";
+		}
+		return JSON.stringify(value);
 	});
 
 		eleventyConfig.addFilter("filterTagList", filterPublicTags);

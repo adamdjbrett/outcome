@@ -1,0 +1,37 @@
+---
+pagination:
+  data: collections.fairEntries
+  size: 1
+  alias: entryPost
+permalink: "{{ entryPost.url }}metadata.json"
+layout: null
+eleventyExcludeFromCollections: true
+---
+{% set entryData = entryPost.data %}
+{% set academicFolders = ['/compass/', '/crosscurrents/', '/ecozoic/', '/ijr/', '/jcrt/', '/jcreor/'] %}
+{% set entry_jsonld_type = "BlogPosting" %}
+{% for f in academicFolders %}{% if entryPost.url.startsWith(f) and entryPost.url != f %}{% set entry_jsonld_type = "ScholarlyArticle" %}{% endif %}{% endfor %}
+{% if entryPost.url.startsWith('/podcast/') and entryPost.url != '/podcast/' %}{% set entry_jsonld_type = "PodcastEpisode" %}{% endif %}
+{% set entry_jsonld_url = entryData.canonical or entryData.canoncial or entryData.doi or (metadata.url ~ entryPost.url) %}
+{% set entry_jsonld_id = entry_jsonld_url %}
+{% set entry_jsonld_title = entryData.title or metadata.title %}
+{% set entry_jsonld_description = entryData.description or entryData.abstract or metadata.description %}
+{% set entry_jsonld_abstract = entryData.abstract or entryData.description or metadata.description %}
+{% set entry_jsonld_date_published = (entryData.date or entryPost.date) | htmlDateString %}
+{% set entry_jsonld_date_modified = (entryData.date or entryPost.date) | htmlDateString %}
+{% set entry_jsonld_image = (entryData.image or metadata.image) | absoluteUrl(metadata.url) %}
+{% set entry_jsonld_identifier = entryData.doi or entryData.canonical or entryData.canoncial %}
+{% set entry_jsonld_pdf = entryData.pdf | absoluteUrl(metadata.url) %}
+{% set entry_jsonld_keywords = entryData.tags | filterTagList | join(', ') %}
+{% set entry_jsonld_how_to_cite = entryData.how_to_cite %}
+{% set entry_jsonld_citations = entryData.citations %}
+{% set entry_jsonld_authors = [] %}
+{% if entryData.author and entryData.author.length %}
+{% for a in entryData.author %}
+  {% set affiliation = a.university and { "@type": "Organization", "name": a.university } %}
+  {% set entry_jsonld_authors = (entry_jsonld_authors.push({ "@type": "Person", "name": (a.name or a), "affiliation": affiliation }), entry_jsonld_authors) %}
+{% endfor %}
+{% else %}
+{% set entry_jsonld_authors = [{ "@type": "Organization", "name": metadata.title }] %}
+{% endif %}
+{% include "widgets/entry-jsonld.njk" %}

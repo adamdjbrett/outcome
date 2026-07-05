@@ -1,0 +1,61 @@
+{
+  "@context": "https://schema.org",
+  "@type": {{ entry_jsonld_type | jsonify | safe }},
+  "@id": {{ entry_jsonld_id | jsonify | safe }},
+  "headline": {{ entry_jsonld_title | jsonify | safe }},
+  "name": {{ entry_jsonld_title | jsonify | safe }},
+  "description": {{ entry_jsonld_description | jsonify | safe }},
+  {% if entry_jsonld_type == "ScholarlyArticle" %}
+  "abstract": {{ entry_jsonld_abstract | jsonify | safe }},
+  {% endif %}
+  "url": {{ entry_jsonld_url | jsonify | safe }},
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ entry_jsonld_url | jsonify | safe }}
+  },
+  "datePublished": {{ entry_jsonld_date_published | jsonify | safe }},
+  "dateModified": {{ entry_jsonld_date_modified | jsonify | safe }},
+  "inLanguage": {{ (metadata.language or "en") | jsonify | safe }},
+  {% if entry_jsonld_image %}
+  "image": {{ entry_jsonld_image | jsonify | safe }},
+  {% endif %}
+  {% if entry_jsonld_identifier %}
+  "identifier": {{ entry_jsonld_identifier | jsonify | safe }},
+  {% endif %}
+  {% if metadata.footer and metadata.footer.licency and metadata.footer.licency.text2_link %}
+  "license": {{ metadata.footer.licency.text2_link | jsonify | safe }},
+  {% endif %}
+  {% if entry_jsonld_pdf %}
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "url": {{ entry_jsonld_pdf | jsonify | safe }}
+  },
+  {% endif %}
+  {% if entry_jsonld_keywords %}
+  "keywords": {{ entry_jsonld_keywords | jsonify | safe }},
+  {% endif %}
+  {% if entry_jsonld_type == "BlogPosting" %}
+  "isPartOf": {
+    "@type": "Blog",
+    "name": {{ metadata.title | jsonify | safe }},
+    "url": {{ metadata.url | jsonify | safe }}
+  },
+  {% endif %}
+  {% if entry_jsonld_type == "PodcastEpisode" %}
+  "partOfSeries": {
+    "@type": "PodcastSeries",
+    "@id": {{ ((metadata.url or "https://outcome.doctrineofdiscovery.org") ~ "/podcast/") | jsonify | safe }},
+    "name": "Outcome Podcast",
+    "url": {{ ((metadata.url or "https://outcome.doctrineofdiscovery.org") ~ "/podcast/") | jsonify | safe }}
+  },
+  {% endif %}
+  "author": {{ entry_jsonld_authors | jsonify | safe }},
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ metadata.title | jsonify | safe }},
+    "url": {{ metadata.url | jsonify | safe }}
+  }{% if entry_jsonld_citations and entry_jsonld_citations.length %},
+  "citation": {{ entry_jsonld_citations | jsonify | safe }}{% elif entry_jsonld_how_to_cite %},
+  "citation": {{ entry_jsonld_how_to_cite | jsonify | safe }}{% endif %}
+}

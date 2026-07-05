@@ -221,6 +221,31 @@ export default async function(eleventyConfig) {
 		return aPath.localeCompare(bPath);
 	});
 
+	const fairEntryPrefixes = [
+		"/canopy/",
+		"/compass/",
+		"/crosscurrents/",
+		"/ecozoic/",
+		"/featured/",
+		"/ijr/",
+		"/jcreor/",
+		"/jcrt/",
+		"/podcast/",
+	];
+	const excludedFairEntryBasenames = new Set(["abstract", "index", "toc"]);
+	const isFairEntry = (item) => {
+		const url = String(item?.url || "");
+		const inputPath = String(item?.inputPath || "");
+		const basename = path.basename(inputPath, path.extname(inputPath));
+
+		return Boolean(
+			url &&
+			inputPath.endsWith(".md") &&
+			!excludedFairEntryBasenames.has(basename) &&
+			fairEntryPrefixes.some(prefix => url.startsWith(prefix) && url !== prefix)
+		);
+	};
+
 	// Memoized tag list collection: use this for tag pages instead of scanning all collection keys.
 	eleventyConfig.addCollection("publicTags", (collectionApi) => {
 		const allItems = collectionApi.getAll();
@@ -251,6 +276,10 @@ export default async function(eleventyConfig) {
 
 	eleventyConfig.addCollection("posting_recent", (collectionApi) =>
 		sortPostingRecentItems(collectionApi.getFilteredByTag("posting"))
+	);
+
+	eleventyConfig.addCollection("fairEntries", (collectionApi) =>
+		sortPostingRecentItems(collectionApi.getAll().filter(isFairEntry))
 	);
 
 	eleventyConfig.addPlugin(IdAttributePlugin, {

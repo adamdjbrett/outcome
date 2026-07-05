@@ -6,6 +6,8 @@
   "scripts": {
     "citations:audit": "node scripts/citation-audit-fix.mjs",
     "citations:fix": "node scripts/citation-audit-fix.mjs --fix",
+    "citations:fair": "node scripts/add-entry-citations.mjs",
+    "citations:fair:check": "node scripts/add-entry-citations.mjs --dry-run",
     "build": "npx @11ty/eleventy",
     "build-nocolor": "cross-env NODE_DISABLE_COLORS=1 npx @11ty/eleventy",
     "build-search": "npx @11ty/eleventy && npx pagefind --site _site --force-language unknown",
