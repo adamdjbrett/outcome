@@ -5,7 +5,7 @@ abstract: 'This article takes as its point of departure the 2022 Interim Report 
 image: "/img/post/jcreor/cover_issue_12_en_US.webp"
 date: 2024-09-18
 doi: https://doi.org/10.26443/jcreor.v5i2.116
-pdf: /pdf/jcreor/remarks.pdfTitizano+and+Lloyd_Final+upload+version_Dec+16th.pdf
+pdf: /pdf/jcreor/Titizano+and+Lloyd_Final+upload+version_Dec+16th.pdf
 how_to_cite: 'Titizano, Cecilia, and Dana Lloyd. 2024. “The Bankruptcy of the Category of Religion: A Decolonizing Approach”. Journal of the Council for Research on Religion 5 (2). Montreal, QC, Canada:58-74. '
 citation_download: 
  name: Download Citation

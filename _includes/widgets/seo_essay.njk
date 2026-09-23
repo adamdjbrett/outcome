@@ -25,11 +25,50 @@
 {% set fairType = "BlogPosting" %}
 {% for f in academicFolders %}{% if page.url.startsWith(f) and page.url != f %}{% set fairType = "ScholarlyArticle" %}{% endif %}{% endfor %}
 {% if page.url.startsWith('/podcast/') and page.url != '/podcast/' %}{% set fairType = "PodcastEpisode" %}{% endif %}
+{% set zoteroItemType = "blogPost" %}
+{% if fairType == "ScholarlyArticle" %}{% set zoteroItemType = "journalArticle" %}{% endif %}
+{% if fairType == "PodcastEpisode" %}{% set zoteroItemType = "podcast" %}{% endif %}
+{% set journalTitles = {
+  "/compass/": "Religion Compass",
+  "/crosscurrents/": "CrossCurrents",
+  "/ecozoic/": "The New Ecozoic Reader",
+  "/ijr/": "International Journal on Responsibility",
+  "/jcreor/": "Journal of the Council for Research on Religion",
+  "/jcrt/": "Journal for Cultural and Religious Theory"
+} %}
+{% set journalTitle = "" %}
+{% for f in academicFolders %}{% if page.url.startsWith(f) and page.url != f %}{% set journalTitle = journalTitles[f] %}{% endif %}{% endfor %}
+{% set isScholarEligible = fairType == "ScholarlyArticle" and pdf and pdf.startsWith('/') and author and author.length %}
 {% if isFairEntry %}
 <link rel="cite-as" href="{{ fairCanonical }}">
 <link rel="type" href="https://schema.org/{{ fairType }}">
 <link rel="license" href="{{ metadata.footer.licency.text2_link }}">
 <link rel="describedby" type="application/ld+json" profile="https://schema.org/" href="{{ page.url }}metadata.json">
+
+{# Zotero / Highwire / PRISM — makes every section's essays harvestable, per-type #}
+<meta property="zotero:itemType" content="{{ zoteroItemType }}" />
+<meta property="dc:title" content="{{ (title or metadata.title) | escape }}" />
+{% if author and author.length %}{% for a in author %}<meta property="dc:creator" content="{{ (a.name or a) | trim | escape }}" /><meta name="citation_author" content="{{ (a.name or a) | trim | escape }}" />
+{% endfor %}{% else %}<meta property="dc:creator" content="{{ metadata.author.name | escape }}" /><meta name="citation_author" content="{{ metadata.author.name | escape }}" />
+{% endif %}
+{% if date %}<meta property="dc:date" content="{{ date | date('Y-m-d') }}" /><meta name="citation_publication_date" content="{{ date | date('Y-m-d') }}" />{% endif %}
+<meta property="dc:language" content="{{ metadata.language }}" />
+<meta property="dc:identifier" content="{{ metadata.url }}{{ page.url }}" />
+<meta name="citation_public_url" content="{{ metadata.url }}{{ page.url }}" />
+<meta name="citation_language" content="{{ metadata.language }}" />
+{% if doi and "doi.org/" in doi %}<meta name="citation_doi" content="{{ doi.split("doi.org/")[1] | escape }}" />{% endif %}
+{% if isScholarEligible %}
+<meta name="citation_title" content="{{ (title or metadata.title) | escape }}" />
+<meta name="citation_pdf_url" content="{{ pdf | absoluteUrl(metadata.url) | replace(" ", "%20") }}" />
+<meta name="citation_abstract_html_url" content="{{ metadata.url }}{{ page.url }}" />
+{% if journalTitle %}<meta name="citation_journal_title" content="{{ journalTitle }}" />{% endif %}
+{% endif %}
+{% set prismName = journalTitle %}
+{% if not prismName and zoteroItemType == "podcast" %}{% set prismName = metadata.title ~ " Podcast" %}{% endif %}
+{% if not prismName %}{% set prismName = metadata.title ~ " Document" %}{% endif %}
+<meta name="prism.publicationName" content="{{ prismName }}" />
+{% if zoteroItemType == "blogPost" %}<meta name="prism.genre" content="blogentry" />{% endif %}
+{% if zoteroItemType == "podcast" %}<meta name="prism.genre" content="podcast" />{% endif %}
 {% endif %}
 <link rel="alternate" href="feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
 <meta name="language" content="{{metadata.language}}">

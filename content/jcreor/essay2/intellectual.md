@@ -5,7 +5,6 @@ abstract: "This succinct essay addresses the issue of freedom of religion for In
 image: "/img/post/jcreor/cover_issue_12_en_US.webp"
 date: 2024-09-16
 doi:  "https://doi.org/10.26443/jcreor.v5i2.124"
-pdf: "/pdf/jcreor/interm.pdf"
 how_to_cite: "Pharo, Lars Kirkhusmo. 2025. “Intellectual Acknowledgement in Favour of Religious Freedom and Justice: Comparative History of Religions and Ideas As Methodology for Education”. Journal of the Council for Research on Religion 5 (2). Montreal, QC, Canada:97-110."
 citation_download: 
  name: Download Citation
