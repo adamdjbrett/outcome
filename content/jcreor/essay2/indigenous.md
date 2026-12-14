@@ -23,9 +23,9 @@ author:
    information: 
     - text: "The Indigenous Values Initiative is dedicated to articulating, disseminating and promoting values expressed by the leadership of the Onondaga Nation, the Central Fire (or Capital) of the Haudenosaunee Confederacy (made up of the Seneca, Tuscarora, Cayuga, Onondaga, Oneida and Mohawk nations)"
    social:
-    icon: "fa-solid fa-link"
-    link: "https://indigenousvalues.org"
-    title: "Learn More about the Indigenous Values Initiative"
+    - icon: "fa-solid fa-link"
+      link: "https://indigenousvalues.org"
+      title: "Learn More about the Indigenous Values Initiative"
  - name: "American Indian Law Alliance"
    sort: "2"
    image: "/img/authors/aila.webp"

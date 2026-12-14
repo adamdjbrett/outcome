@@ -1,1 +1,6 @@
 404 = "404.html"
+
+[[redirects]]
+from = "^/admin(/(index[.]html)?)?$"
+to = "https://app.pagescms.org/github/adamdjbrett/outcome/main"
+permanent = true

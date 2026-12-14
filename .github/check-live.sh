@@ -24,6 +24,8 @@ check_url() {
 }
 
 verify() {
+  check_url "$site/admin" '301 https://app.pagescms.org/github/adamdjbrett/outcome/main' || return 1
+  check_url "$site/admin/" '301 https://app.pagescms.org/github/adamdjbrett/outcome/main' || return 1
   check_url "$site/" '200 ' || return 1
   grep -Fq "$site" "$work/body" || { echo "Production URL missing from homepage"; return 1; }
   check_url "$site/xmit-release.txt" '200 ' || return 1
