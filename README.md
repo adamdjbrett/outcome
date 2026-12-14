@@ -1,3 +1,5 @@
+[![Deploy to xmit](https://github.com/adamdjbrett/outcome/actions/workflows/xmit-deploy.yml/badge.svg?branch=main)](https://github.com/adamdjbrett/outcome/actions/workflows/xmit-deploy.yml)
+
 [![Netlify Status](https://api.netlify.com/api/v1/badges/6b466ad8-fa73-44d3-ad3a-d2286b79cb53/deploy-status)](https://app.netlify.com/projects/outcomedocs/deploys)
 
 # OUTCOME 🚀
@@ -163,3 +165,4 @@ If you want to use a custom icon for the author, then you can fill in the custom
 + Split easy 2 posts to display on homepage
 + Pagination All Article List on home page
 
+Thanks to [xmit.co](https://xmit.co) for hosting.
