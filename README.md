@@ -1,7 +1,5 @@
 [![Deploy to xmit](https://github.com/adamdjbrett/outcome/actions/workflows/xmit-deploy.yml/badge.svg?branch=main)](https://github.com/adamdjbrett/outcome/actions/workflows/xmit-deploy.yml)
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/6b466ad8-fa73-44d3-ad3a-d2286b79cb53/deploy-status)](https://app.netlify.com/projects/outcomedocs/deploys)
-
 # OUTCOME 🚀
 
 ![Outcome](outcome.jpg)
@@ -14,16 +12,15 @@ The Outcome Documents for the Henry Luce Foundation Grant 200 Years of Johnson v
 
 📡 JAMSTACK SSG [11ty](https://11ty.dev) V.3 aka Eleventy
 
-🕹️ Headless CMS [Decap CMS](https://decapcms.org/)
+🕹️ [Pages CMS](https://app.pagescms.org/github/adamdjbrett/outcome/main) is available at /admin/.
 
-🪐 Hosting [Netlify](https://netlify.com/)
+🪐 GitHub Actions publishes the main branch to [xmit](https://xmit.co/) on IVI team 296.
 
 ---
 
-## ⚙️ Status
+## Publishing
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/a51b8236-196a-4da3-8ca8-21a4d9666ea5/deploy-status)](https://app.netlify.com/sites/outcomedocs/deploys)
-
+The [production site](https://outcome.doctrineofdiscovery.org/) uses the Outcome subdomain. The Netlify configuration and old editor files remain for rollback. The xmit build excludes the old admin directory.
 
 ---
 
@@ -74,9 +71,9 @@ The Outcome Documents for the Henry Luce Foundation Grant 200 Years of Johnson v
 + Custom Icon
 + WSRV image CDN
 + Formspree
-+ Headless Decap Netlify CMS Integration
++ Pages CMS configuration in `.pages.yml`
 + Access Key / Short Key
-+ Netlify Identity
++ Legacy Netlify Identity configuration for rollback
 
 ---
 
